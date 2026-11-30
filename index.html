@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>QUIZ WORLD</title>
+<style>
+:root{--bg:#f4f5ff;--cd:#fff;--tx:#14163a;--mu:#666c92;--ac:#6d5efc;--a2:#06b6d4;--bd:#dfe2f6;--ok:#16a34a;--ko:#e11d48;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0c1e;--cd:#14173a;--tx:#eef0ff;--mu:#9aa0cc;--bd:#272b5c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0c1e;--cd:#14173a;--tx:#eef0ff;--mu:#9aa0cc;--bd:#272b5c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--bd);display:flex;gap:6px;align-items:center;padding:8px 14px;overflow-x:auto}
+.logo{font-weight:900;letter-spacing:.5px;background:linear-gradient(90deg,var(--ac),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;cursor:pointer;margin-right:auto;white-space:nowrap;font-size:20px}
+nav button,.btn,.sel,input,textarea{font:inherit}
+nav{display:flex;gap:4px}nav button{background:none;border:0;color:var(--tx);padding:7px 10px;border-radius:10px;cursor:pointer;white-space:nowrap}nav button:hover{background:var(--cd)}
+main{max-width:1050px;margin:auto;padding:16px 14px 40px}
+.hero{border-radius:24px;padding:34px 22px;background:radial-gradient(circle at 85% 10%,#06b6d466,transparent 45%),linear-gradient(135deg,#3b2bd9,#7c3aed 55%,#db2777);color:#fff;text-align:center}
+.hero h1{font-size:clamp(34px,8vw,64px);margin:0;letter-spacing:2px;font-weight:900}.hero p{opacity:.9;margin:6px 0 18px}
+.btn{background:linear-gradient(90deg,var(--ac),var(--a2));color:#fff;border:0;padding:12px 22px;border-radius:14px;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px #6d5efc55}
+.btn.g{background:var(--cd);color:var(--tx);border:1px solid var(--bd)}
+.hero .btn{background:#fff;color:#3b2bd9}
+.bar2{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.bar2>*{flex:1 1 140px}
+input,textarea,.sel{background:var(--cd);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;width:100%}
+h2{margin:26px 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:16px;cursor:pointer;position:relative;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s;display:flex;flex-direction:column;gap:4px}
+.card:hover{transform:translateY(-4px);border-color:var(--c,var(--ac));box-shadow:0 10px 26px color-mix(in srgb,var(--c,var(--ac)) 30%,transparent)}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c,var(--ac))}
+.ic{font-size:34px}.card small{color:var(--mu)}.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mu);margin-top:4px}
+.d1{color:#16a34a}.d2{color:#d97706}.d3{color:#ea580c}.d4{color:#e11d48}
+.wrap{max-width:680px;margin:auto}.top{display:flex;justify-content:space-between;gap:8px;color:var(--mu);font-size:14px}
+.bar{height:8px;background:var(--bd);border-radius:9px;margin:8px 0}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--ac),var(--a2));transition:width .3s}
+.opts{display:grid;gap:10px}.opt{background:var(--cd);color:var(--tx);border:2px solid var(--bd);border-radius:14px;padding:14px;text-align:left;font:inherit;cursor:pointer;transition:transform .12s,border-color .12s}
+.opt:hover:not(:disabled){border-color:var(--ac);transform:translateX(4px)}.opt.ok{border-color:var(--ok);background:#16a34a22}.opt.ko{border-color:var(--ko);background:#e11d4822}
+.fb{margin-top:14px;padding:14px;border-radius:14px;background:var(--cd);border:1px solid var(--bd)}.fb.ok{border-color:var(--ok)}.fb.ko{border-color:var(--ko)}
+.tm{font-weight:700;color:var(--a2)}.big{font-size:54px;font-weight:900;background:linear-gradient(90deg,var(--ac),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.box{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:18px;margin:12px 0}.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.row>*{flex:1 1 130px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.st div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}.st b{display:block;font-size:22px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--bd);text-align:left}
+.bd{display:inline-block;margin:4px;padding:6px 10px;border-radius:20px;background:var(--bg);border:1px solid var(--bd)}.bd.off{opacity:.35}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:20;display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="logo" onclick="home()">⚡ QUIZ WORLD</div><nav>
+<button onclick="home()">Accueil</button><button onclick="rnd()">🎲 Aléatoire</button><button onclick="daily()">📅 Défi du jour</button><button onclick="rank()">🏆 Classement</button><button onclick="prof()">👤 Profil</button><button onclick="adm()">⚙️ Admin</button><button onclick="thm()" aria-label="Changer de thème">🌓</button></nav></header>
+<main id="app"></main><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CATS={geo:['🌍','Géographie','#06b6d4','Capitales, monuments, France'],math:['🔢','Mathématiques','#8b5cf6','Calcul généré, 4 niveaux'],cult:['🧠','Culture générale','#f59e0b','Histoire, sciences, animaux'],fun:['🎮','Divertissement','#ec4899','Jeux vidéo, ciné, sport'],game:['🧩','Autres jeux','#10b981','Vrai ou faux, énigmes, suites']};
+const DL=['','Facile','Moyen','Difficile','Expert'];
+// Banque de questions : question|bonne réponse|mauvaises réponses…|explication
+const B={
+cap:`Quelle est la capitale de l’Australie ?|Canberra|Sydney|Melbourne|Perth|Ce n’est ni Sydney ni Melbourne.
+Capitale du Canada ?|Ottawa|Toronto|Montréal|Vancouver|
+Capitale du Brésil ?|Brasilia|Rio de Janeiro|São Paulo|Salvador|Inaugurée en 1960.
+Capitale du Japon ?|Tokyo|Kyoto|Osaka|Nagoya|
+Capitale de l’Égypte ?|Le Caire|Alexandrie|Louxor|Gizeh|
+Capitale de la Turquie ?|Ankara|Istanbul|Izmir|Bursa|Istanbul est la plus grande ville.
+Capitale de la Suisse ?|Berne|Zurich|Genève|Bâle|
+Capitale du Maroc ?|Rabat|Casablanca|Marrakech|Fès|
+Capitale de l’Argentine ?|Buenos Aires|Santiago|Lima|Montevideo|
+Capitale de la Norvège ?|Oslo|Stockholm|Copenhague|Helsinki|`,
+mon:`Où se trouve la tour de Pise ?|Italie|Espagne|Grèce|Portugal|
+Machu Picchu est une cité inca de quel pays ?|Pérou|Mexique|Bolivie|Colombie|
+Le Taj Mahal est situé en…|Inde|Pakistan|Iran|Bangladesh|À Agra.
+Le Colisée se trouve à…|Rome|Athènes|Naples|Milan|
+Le Christ Rédempteur domine quelle ville ?|Rio de Janeiro|Lima|Mexico|Bogota|
+La Sagrada Família est à…|Barcelone|Madrid|Séville|Valence|Œuvre de Gaudí.`,
+mnd:`Combien de continents compte-t-on dans le modèle le plus courant ?|7|5|6|8|
+Quel est le plus grand océan ?|Pacifique|Atlantique|Indien|Arctique|
+Quel est le plus grand désert chaud ?|Sahara|Gobi|Kalahari|Arabie|
+Quelle est la plus haute montagne du monde ?|Everest|K2|Mont Blanc|Kilimandjaro|8 849 m.
+Pays le plus peuplé depuis 2023 ?|Inde|Chine|États-Unis|Indonésie|L’Inde a dépassé la Chine en 2023.
+Plus petit pays du monde ?|Vatican|Monaco|Saint-Marin|Liechtenstein|
+Le Nil se jette dans…|la Méditerranée|la mer Rouge|l’Atlantique|l’océan Indien|
+Plus grand pays par sa superficie ?|Russie|Canada|Chine|États-Unis|`,
+fra:`Plus long fleuve de France ?|La Loire|La Seine|Le Rhône|La Garonne|Environ 1 000 km.
+Plus haut sommet de France ?|Mont Blanc|Mont Ventoux|Puy de Dôme|Barre des Écrins|
+Combien de régions en métropole (depuis 2016) ?|13|22|18|12|
+Préfecture du Rhône ?|Lyon|Grenoble|Marseille|Dijon|
+Le Mont-Saint-Michel est en…|Normandie|Bretagne|Pays de la Loire|Hauts-de-France|
+Quel département porte le numéro 13 ?|Bouches-du-Rhône|Gironde|Nord|Var|
+Plus grande île française de Méditerranée ?|Corse|Porquerolles|Ré|Oléron|
+La Canebière est une rue de…|Marseille|Nice|Toulon|Montpellier|`,
+his:`Prise de la Bastille ?|1789|1769|1799|1815|
+Fin de la Seconde Guerre mondiale ?|1945|1944|1946|1939|
+Premier homme sur la Lune ?|Neil Armstrong|Buzz Aldrin|Youri Gagarine|John Glenn|En 1969, mission Apollo 11.
+Napoléon est couronné empereur en…|1804|1799|1815|1789|
+Construction du mur de Berlin ?|1961|1949|1989|1953|
+Qui atteint l’Amérique en 1492 ?|Christophe Colomb|Magellan|Vasco de Gama|James Cook|
+Jeanne d’Arc est brûlée à…|Rouen|Orléans|Reims|Paris|En 1431.
+Les pyramides de Gizeh sont…|égyptiennes|mayas|romaines|grecques|`,
+sci:`Symbole chimique de l’or ?|Au|Ag|Or|Fe|
+Quelle planète est surnommée « la planète rouge » ?|Mars|Vénus|Jupiter|Mercure|
+Combien d’os a un adulte ?|206|180|256|300|
+Vitesse de la lumière (environ) ?|300 000 km/s|150 000 km/s|30 000 km/s|3 millions km/s|
+Quel gaz les plantes absorbent-elles ?|Dioxyde de carbone|Oxygène|Azote|Hélium|
+Plus grande planète du système solaire ?|Jupiter|Saturne|Neptune|Terre|
+Formule de l’eau ?|H₂O|CO₂|O₂|H₂O₂|
+Étoile la plus proche de la Terre ?|Le Soleil|Proxima du Centaure|Sirius|Polaris|`,
+ani:`Plus grand animal du monde ?|Baleine bleue|Éléphant d’Afrique|Girafe|Requin-baleine|
+Animal terrestre le plus rapide ?|Guépard|Lion|Antilope|Cheval|Jusqu’à ~110 km/h.
+Combien de pattes a une araignée ?|8|6|10|4|
+Les dauphins sont…|des mammifères|des poissons|des reptiles|des amphibiens|
+Le koala vit en…|Australie|Nouvelle-Zélande|Indonésie|Afrique du Sud|
+Plus grand oiseau du monde ?|Autruche|Émeu|Albatros|Condor|`,
+vid:`Qui a créé Minecraft ?|Mojang|Epic Games|Supercell|Rockstar|
+Qui développe Fortnite ?|Epic Games|Activision|Ubisoft|EA|
+Qui édite la série GTA ?|Rockstar Games|Ubisoft|Valve|Bethesda|
+Clash Royale est développé par…|Supercell|Nintendo|Riot|King|
+GTA V se déroule surtout à…|Los Santos|Vice City|Liberty City|Las Venturas|
+Quel est le métier de Mario ?|Plombier|Menuisier|Pompier|Pilote|`,
+cin:`Qui a réalisé Titanic ?|James Cameron|Steven Spielberg|Ridley Scott|Peter Jackson|
+Qui a écrit Harry Potter ?|J. K. Rowling|Stephenie Meyer|Suzanne Collins|Roald Dahl|
+Combien de notes dans la gamme ?|7|5|8|12|
+Qui a composé la Symphonie n° 5 (célèbre) ?|Beethoven|Mozart|Bach|Chopin|
+Quel film d’animation met en scène Simba ?|Le Roi Lion|Bambi|Madagascar|Tarzan|
+Quel instrument a 88 touches ?|Piano|Orgue|Accordéon|Clavecin|`,
+spo:`Combien de joueurs sur le terrain par équipe de football ?|11|10|9|12|
+Qui a gagné la Coupe du monde 2018 ?|France|Croatie|Belgique|Brésil|
+Où ont eu lieu les JO d’été 2024 ?|Paris|Los Angeles|Tokyo|Londres|
+Quel tournoi se joue sur terre battue ?|Roland-Garros|Wimbledon|US Open|Open d’Australie|
+Distance d’un marathon ?|42,195 km|40 km|45 km|21 km|
+Qui a gagné la Coupe du monde 2022 ?|Argentine|France|Croatie|Maroc|`,
+vof:`La Grande Muraille est visible à l’œil nu depuis la Lune.|Faux|Vrai|Elle est bien trop étroite.
+Le miel ne se périme pas.|Vrai|Faux|Du miel comestible a été retrouvé dans des tombes égyptiennes.
+Les chauves-souris sont aveugles.|Faux|Vrai|Elles voient et utilisent aussi l’écholocation.
+L’eau bout à 100 °C au niveau de la mer.|Vrai|Faux|
+La Terre est plus proche du Soleil en été (hémisphère nord).|Faux|Vrai|Elle l’est en janvier ; les saisons viennent de l’inclinaison.
+Sur Vénus, un jour dure plus longtemps qu’une année.|Vrai|Faux|243 jours terrestres contre 225.
+Nous n’utilisons que 10 % de notre cerveau.|Faux|Vrai|C’est un mythe.
+Sydney est la capitale de l’Australie.|Faux|Vrai|C’est Canberra.`,
+eni:`Intrus : pomme, poire, carotte, banane|Carotte|Pomme|Poire|Banane|Seul légume.
+Intrus : Paris, Lyon, Madrid, Nice|Madrid|Paris|Lyon|Nice|Ce n’est pas une ville française.
+Suite : 2, 4, 8, 16, ?|32|24|30|20|On double.
+Suite : 1, 1, 2, 3, 5, ?|8|7|9|6|Suite de Fibonacci.
+Suite : 3, 6, 9, 12, ?|15|14|16|18|On ajoute 3.
+Plus on m’enlève, plus je grandis. Qui suis-je ?|Un trou|Un arbre|Une dette|Une ombre|
+Qu’est-ce qui monte mais ne redescend jamais ?|Votre âge|Un ballon|La fumée|Le soleil|`};
+const QZ=[['cap','geo','🏙️','Capitales du monde',2,'cap'],['mon','geo','🗽','Monuments célèbres',2,'mon'],['mnd','geo','🌐','Continents, océans et pays',2,'mnd'],['fra','geo','🥖','Géographie française',2,'fra'],
+['tab','math','✖️','Tables de multiplication',1,0,'mult'],['men','math','⚡','Calcul mental',2,0,'mental'],['pct','math','％','Pourcentages',3,0,'percent'],['equ','math','🧮','Équations',3,0,'eq'],
+['his','cult','📜','Histoire',2,'his'],['sci','cult','🔬','Sciences et astronomie',2,'sci'],['ani','cult','🦁','Animaux',1,'ani'],
+['vid','fun','🎮','Jeux vidéo : Minecraft, GTA, Fortnite…',1,'vid'],['cin','fun','🎬','Films et musique',2,'cin'],['spo','fun','⚽','Sport et football',2,'spo'],
+['vof','game','✅','Vrai ou faux',2,'vof'],['eni','game','🧩','Énigmes, intrus et suites',3,'eni']];
+// Données
+const LS={g(){try{return JSON.parse(localStorage.getItem('qw'))||{}}catch(e){return{}}},s(v){try{localStorage.setItem('qw',JSON.stringify(v))}catch(e){}}};
+let D=LS.g();D.players=D.players||{};D.custom=D.custom||[];D.cur=D.cur||'Joueur';
+const save=()=>LS.s(D),today=()=>new Date().toISOString().slice(0,10);
+const me=()=>D.players[D.cur]||(D.players[D.cur]={xp:0,hist:[],badges:[],trophies:0,played:0,ans:0,ok:0,bs:0,daily:''});
+const lv=p=>Math.floor(Math.sqrt(p.xp/100))+1;
+const BG=[['first','🎯','Première partie',p=>p.played>=1],['ten','🔟','10 quiz joués',p=>p.played>=10],['perf','💯','Score parfait',p=>p.trophies>=1],['str','🔥','Série de 5',p=>p.bs>=5],['l5','⭐','Niveau 5',p=>lv(p)>=5],['day','📅','Défi du jour relevé',p=>!!p.daily]];
+const parse=t=>(t||'').trim().split('\n').map(l=>{let p=l.split('|').map(s=>s.trim());return{q:p[0],a:p[1],w:p.slice(2,-1),e:p[p.length-1]}}).filter(x=>x.q&&x.a&&x.w.length);
+const ALL=()=>[...D.custom,...QZ.slice().reverse().reverse().map(a=>({id:a[0],cat:a[1],ic:a[2],t:a[3],d:a[4],key:a[5],gen:a[6]}))];
+const bank=z=>z.key?B[z.key]:z.text,cnt=z=>z.gen?'∞':Math.min(10,parse(bank(z)).length);
+// Aléatoire avec graine (défis entre amis)
+let rng=Math.random;const seeded=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},ri=(a,b)=>a+Math.floor(rng()*(b-a+1));
+function gen(k,d){let m=[0,5,10,12,20][d],M=[0,20,50,100,500][d],r;
+if(k=='mult'){let a=ri(2,m),b=ri(2,m);r={q:`${a} × ${b} = ?`,a:a*b}}
+else if(k=='mental'){let a=ri(2,M),b=ri(2,M),o=ri(0,2),c=ri(2,d+4);r=o==0?{q:`${a} + ${b} = ?`,a:a+b}:o==1?{q:`${a+b} − ${b} = ?`,a:a}:{q:`${a} × ${c} = ?`,a:a*c}}
+else if(k=='percent'){let p=[10,20,25,50,15,35][ri(0,d+1)],N=20*ri(1,d*3);r={q:`${p} % de ${N} = ?`,a:N*p/100}}
+else{let x=ri(1,4+d*3),a=ri(2,d+4),b=ri(1,10*d);r={q:`Résolvez : ${a}x + ${b} = ${a*x+b}`,a:x}}
+r.e=r.q.includes('?')?r.q.replace('?',r.a):`${r.q} donne x = ${r.a}.`;let w=new Set;while(w.size<3){let v=r.a+ri(-6,6);if(v!=r.a)w.add(v)}
+return{q:r.q,a:String(r.a),w:[...w].map(String),e:r.e}}
+// Interface
+let G,T,F={q:'',c:'',d:''};
+const app=$('#app'),view=h=>{clearInterval(T);app.innerHTML=h;scrollTo(0,0)};
+function toast(m){let t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
+function thm(){let r=document.documentElement,d=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';D.theme=r.dataset.theme;save()}
+if(D.theme)document.documentElement.dataset.theme=D.theme;
+function card(z){let h=me().hist.filter(x=>x.id==z.id),b=h.length?Math.max(...h.map(x=>x.s)):null,c=CATS[z.cat];
+return `<div class="card" style="--c:${c[2]}" onclick="start('${z.id}')"><div class="ic">${z.ic}</div><b>${esc(z.t)}</b><small>${c[1]}</small><div class="meta"><span>${cnt(z)} questions</span><span class="d${z.d}">${DL[z.d]}</span></div>${b!=null?`<small>🏆 Meilleur score : ${b}</small>`:''}</div>`}
+function home(){F={q:'',c:'',d:''};view(`<div class="hero"><h1>QUIZ WORLD</h1><p>${QZ.length} quiz, des centaines de questions, un niveau à gagner.</p><button class="btn" onclick="rnd()">Jouer maintenant</button></div>
+<div class="bar2"><input id="q" placeholder="🔍 Rechercher un quiz…" oninput="F.q=this.value;res()"><select class="sel" id="c" onchange="F.c=this.value;res()"><option value="">Toutes les catégories</option>${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v[0]} ${v[1]}</option>`).join('')}</select><select class="sel" id="d" onchange="F.d=this.value;res()"><option value="">Tous les niveaux</option>${[1,2,3,4].map(i=>`<option value="${i}">${DL[i]}</option>`).join('')}</select></div>
+<div class="bar2"><input id="code" placeholder="Code défi d’un ami (ex. cap.1234.2)"><button class="btn g" onclick="codeGo()">Relever le défi</button></div>
+<h2>Catégories</h2><div class="grid">${Object.entries(CATS).map(([k,v])=>`<div class="card" style="--c:${v[2]}" onclick="F.c='${k}';$('#c').value='${k}';res();$('#res').scrollIntoView()"><div class="ic">${v[0]}</div><b>${v[1]}</b><small>${v[3]}</small><div class="meta"><span>${ALL().filter(z=>z.cat==k).length} quiz</span></div></div>`).join('')}</div><div id="res"></div>`);res()}
+function res(){let a=ALL(),p=me(),sec=(t,l)=>l.length?`<h2>${t}</h2><div class="grid">${l.map(card).join('')}</div>`:'';
+if(F.q||F.c||F.d){let q=F.q.toLowerCase(),l=a.filter(z=>(!F.c||z.cat==F.c)&&(!F.d||z.d==F.d)&&(!q||(z.t+CATS[z.cat][1]).toLowerCase().includes(q)));$('#res').innerHTML=sec(`Résultats (${l.length})`,l)||'<p>Aucun quiz ne correspond. Modifiez la recherche ou les filtres.</p>';return}
+let plays={};Object.values(D.players).forEach(x=>x.hist.forEach(h=>plays[h.id]=(plays[h.id]||0)+1));let pop=a.slice().sort((x,y)=>(plays[y.id]||0)-(plays[x.id]||0)).slice(0,4),played=new Set(p.hist.map(h=>h.id)),rec=a.filter(z=>!played.has(z.id)).slice(0,4);
+$('#res').innerHTML=sec('🔥 Populaires',pop)+sec('✨ Recommandés pour vous',rec)+sec('🆕 Derniers ajoutés',[...D.custom,...a.slice(D.custom.length).reverse()].slice(0,4))}
+function codeGo(){let c=($('#code').value||'').trim().split('.'),z=ALL().find(x=>x.id==c[0]);if(!z&&c[0]!='daily'||!+c[1]){toast('Code invalide. Format attendu : quiz.nombre.niveau');return}
+launch(c[0]=='daily'?DAILY():z,{s:+c[1],d:+c[2]||2,tm:0,p:1})}
+const DAILY=()=>({id:'daily',cat:'cult',ic:'📅',t:'Défi du jour',d:2,mixed:1});
+function daily(){start('daily')}
+function rnd(){let a=ALL();start(a[Math.floor(Math.random()*a.length)].id)}
+function start(id){let z=id=='daily'?DAILY():ALL().find(x=>x.id==id);if(!z){toast('Quiz introuvable.');return}
+window.Z=z;view(`<div class="wrap"><div class="box"><div class="ic">${z.ic}</div><h2 style="margin-top:0">${esc(z.t)}</h2><p>${z.mixed?'10 questions mélangées, identiques pour tous aujourd’hui. Bonus de 50 XP la première fois.':cnt(z)+' questions · '+DL[z.d]+(z.gen?' · questions générées à chaque partie':'')}</p>
+<div class="row">${z.gen?`<select class="sel" id="od">${[1,2,3,4].map(i=>`<option value="${i}"${i==z.d?' selected':''}>Niveau ${DL[i]}</option>`).join('')}</select>`:''}<select class="sel" id="op"><option value="1">1 joueur</option><option value="2">2 joueurs (tour par tour, sans XP)</option></select></div>
+<label><input type="checkbox" id="ot" style="width:auto"> Chronomètre (20 s par question, bonus de rapidité)</label>
+<div class="row"><button class="btn" onclick="go()">Lancer le quiz</button><button class="btn g" onclick="home()">Retour</button></div></div></div>`)}
+function go(){let z=window.Z;launch(z,{s:z.id=='daily'?+today().replace(/-/g,''):Math.floor(Math.random()*9000)+1000,d:+($('#od')||{value:z.d}).value,tm:$('#ot').checked,p:+$('#op').value})}
+function launch(z,o){rng=seeded(o.s);let qs=z.mixed?shuf(Object.values(B).flatMap(parse)).slice(0,10):z.gen?Array.from({length:10},()=>gen(z.gen,o.d)):shuf(parse(bank(z))).slice(0,10);
+qs.forEach(q=>q.o=shuf([q.a,...q.w]));rng=Math.random;if(!qs.length){toast('Ce quiz ne contient aucune question valide.');return}
+G={z,o,qs,i:0,sc:[0,0],cur:0,st:0,bs:0,ok:0,done:0};show()}
+const stxt=()=>G.o.p==2?`J1 : ${G.sc[0]} · J2 : ${G.sc[1]}`:`⭐ ${G.sc[0]} pts · 🔥 ${G.st}`;
+function show(){let g=G,q=g.qs[g.i],n=g.qs.length;g.done=0;g.left=20;
+view(`<div class="wrap"><div class="top"><span>${g.z.ic} ${esc(g.z.t)}</span><span>${g.o.p==2?'Au tour du joueur '+(g.cur+1)+' · ':''}Q ${g.i+1}/${n}</span><span id="sc">${stxt()}</span></div><div class="bar"><i style="width:${g.i/n*100}%"></i></div>${g.o.tm?'<div id="tm" class="tm">⏱ 20</div>':''}<h2>${esc(q.q)}</h2><div class="opts">${q.o.map((x,k)=>`<button class="opt" onclick="ans(${k})">${esc(x)}</button>`).join('')}</div><div id="fb"></div></div>`);
+if(g.o.tm)T=setInterval(()=>{g.left--;$('#tm').textContent='⏱ '+g.left;if(g.left<=0)ans(-1)},1000)}
+function ans(k){let g=G;if(g.done)return;g.done=1;clearInterval(T);let q=g.qs[g.i],ok=k>=0&&q.o[k]==q.a,gain=0;
+document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(q.o[j]==q.a)b.classList.add('ok');else if(j==k)b.classList.add('ko')});
+if(ok){g.st++;g.bs=Math.max(g.bs,g.st);g.ok++;gain=100+Math.min(g.st-1,5)*20+(g.o.tm?g.left*5:0)}else g.st=0;
+g.sc[g.cur]+=gain;$('#sc').textContent=stxt();
+$('#fb').innerHTML=`<div class="fb ${ok?'ok':'ko'}"><b>${ok?'✅ Bonne réponse ! +'+gain+' pts':k<0?'⏰ Temps écoulé !':'❌ Mauvaise réponse'}</b><p>Bonne réponse : ${esc(q.a)}. ${esc(q.e||'')}</p><button class="btn" onclick="nxt()">${g.i+1<g.qs.length?'Question suivante':'Voir les résultats'}</button></div>`}
+function nxt(){G.i++;if(G.o.p==2)G.cur=1-G.cur;G.i<G.qs.length?show():fin()}
+function fin(){let g=G,n=g.qs.length,s=g.sc[0]+g.sc[1],h='',z=g.z;
+if(g.o.p==2)h=`<h2>${g.sc[0]==g.sc[1]?'Égalité !':'🏆 Le joueur '+(g.sc[0]>g.sc[1]?1:2)+' gagne !'}</h2><p>Joueur 1 : ${g.sc[0]} pts · Joueur 2 : ${g.sc[1]} pts</p>`;
+else{let p=me(),l0=lv(p),bonus=0;p.xp+=s;p.played++;p.ans+=n;p.ok+=g.ok;p.bs=Math.max(p.bs,g.bs);if(g.ok==n)p.trophies++;
+if(z.id=='daily'&&p.daily!=today()){p.daily=today();bonus=50;p.xp+=50}
+p.hist.unshift({id:z.id,t:z.t,s,ok:g.ok,n,d:today()});p.hist=p.hist.slice(0,30);
+let nb=BG.filter(b=>!p.badges.includes(b[0])&&b[3](p));nb.forEach(b=>p.badges.push(b[0]));save();
+h=`<div class="big">${s} pts</div><p>${g.ok}/${n} bonnes réponses · meilleure série : ${g.bs} · +${s+bonus} XP${bonus?' (dont 50 de bonus quotidien)':''}</p>${lv(p)>l0?`<p>🎉 Niveau ${lv(p)} atteint !</p>`:''}${nb.map(b=>`<span class="bd">${b[1]} Nouveau badge : ${b[2]}</span>`).join('')}${g.ok==n?'<p>🏆 Score parfait, trophée gagné !</p>':''}`}
+view(`<div class="wrap"><div class="box" style="text-align:center"><h2 style="margin-top:0">Résultats · ${esc(z.t)}</h2>${h}<p><small>Code défi pour un ami : <b>${z.id}.${g.o.s}.${g.o.d}</b></small></p><div class="row"><button class="btn" onclick="launch(G.z,{...G.o,s:Math.floor(Math.random()*9000)+1000})">Recommencer</button><button class="btn" onclick="nextQ()">Quiz suivant</button><button class="btn g" onclick="home()">Accueil</button></div></div></div>`)}
+function nextQ(){let a=ALL(),i=a.findIndex(x=>x.id==G.z.id);start(a[(i+1)%a.length].id)}
+function prof(){let p=me(),a=p.ans?Math.round(p.ok/p.ans*100):0,base=100*(lv(p)-1)**2,nx=100*lv(p)**2;
+view(`<div class="wrap"><div class="box"><h2 style="margin-top:0">👤 ${esc(D.cur)} · Niveau ${lv(p)}</h2><div class="bar"><i style="width:${(p.xp-base)/(nx-base)*100}%"></i></div><small>${p.xp} XP · prochain niveau à ${nx} XP</small>
+<div class="row"><input id="nm" maxlength="20" placeholder="Nom du joueur"><button class="btn g" onclick="setP()">Changer / créer un joueur</button></div></div>
+<div class="box st"><div><b>${p.played}</b>Quiz joués</div><div><b>${a} %</b>Réussite</div><div><b>${p.bs}</b>Meilleure série</div><div><b>${p.trophies}</b>🏆 Trophées</div></div>
+<div class="box"><b>Badges</b><br>${BG.map(b=>`<span class="bd ${p.badges.includes(b[0])?'':'off'}">${b[1]} ${b[2]}</span>`).join('')}</div>
+<div class="box"><b>Historique</b>${p.hist.length?`<table>${p.hist.map(h=>`<tr><td>${esc(h.t)}</td><td>${h.ok}/${h.n}</td><td>${h.s} pts</td><td>${h.d}</td></tr>`).join('')}</table>`:'<p>Aucun quiz joué pour l’instant. Lancez-en un depuis l’accueil.</p>'}</div></div>`)}
+function setP(){let n=$('#nm').value.trim();if(!n){toast('Saisissez un nom.');return}D.cur=n.slice(0,20);me();save();prof()}
+function rank(){let l=Object.entries(D.players).sort((a,b)=>b[1].xp-a[1].xp);
+view(`<div class="wrap"><div class="box"><h2 style="margin-top:0">🏆 Classement</h2><table>${l.map(([n,p],i)=>`<tr><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${esc(n)}</td><td>Niv. ${lv(p)}</td><td>${p.xp} XP</td></tr>`).join('')||'<tr><td>Aucun joueur.</td></tr>'}</table><p><small>Classement des profils de cet appareil. Un classement mondial demande un serveur (base de données + comptes).</small></p></div></div>`)}
+// Administration (quiz personnalisés, stockés dans le navigateur)
+let E=null;
+function adm(){let c=D.custom;view(`<div class="wrap"><div class="box"><h2 style="margin-top:0">⚙️ Administration</h2><p>Une question par ligne : <code>question|bonne réponse|mauvaise 1|mauvaise 2|mauvaise 3|explication</code></p>
+<input id="at" placeholder="Titre du quiz" value="${E?esc(E.t):''}"><div class="row"><select class="sel" id="ac">${Object.entries(CATS).map(([k,v])=>`<option value="${k}"${E&&E.cat==k?' selected':''}>${v[1]}</option>`).join('')}</select><select class="sel" id="ad">${[1,2,3,4].map(i=>`<option value="${i}"${(E?E.d:2)==i?' selected':''}>${DL[i]}</option>`).join('')}</select></div>
+<textarea id="ax" rows="7" placeholder="Capitale de l’Italie ?|Rome|Milan|Turin|Naples|Rome est la capitale depuis 1871.">${E?esc(E.text):''}</textarea><div class="row"><button class="btn" onclick="addQ()">${E?'Enregistrer les modifications':'Ajouter le quiz'}</button>${E?'<button class="btn g" onclick="E=null;adm()">Annuler</button>':''}</div></div>
+<div class="box"><b>Mes quiz (${c.length})</b>${c.map(z=>`<div class="row" style="align-items:center"><span>${esc(z.t)} · ${parse(z.text).length} q.</span><button class="btn g" onclick="editQ('${z.id}')">Modifier</button><button class="btn g" onclick="delQ('${z.id}')">Supprimer</button></div>`).join('')||'<p>Aucun quiz personnalisé.</p>'}</div></div>`)}
+function addQ(){let t=$('#at').value.trim(),x=$('#ax').value;if(!t||!parse(x).length){toast('Titre et au moins une question valide requis (4 réponses : bonne + 3 mauvaises + explication).');return}
+let z={id:E?E.id:'c'+Date.now(),cat:$('#ac').value,ic:'✏️',t,d:+$('#ad').value,text:x};D.custom=E?D.custom.map(y=>y.id==z.id?z:y):[z,...D.custom];E=null;save();toast('Quiz enregistré.');adm()}
+function editQ(id){E=D.custom.find(z=>z.id==id);adm()}
+function delQ(id){D.custom=D.custom.filter(z=>z.id!=id);save();adm()}
+home();
+</script></body></html>

@@ -1,0 +1,3 @@
+QUIZ WORLD
+Ouvrez index.html dans votre navigateur. Aucune installation requise.
+Les profils et quiz personnalises sont enregistres dans le navigateur (localStorage).
